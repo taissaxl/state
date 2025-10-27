@@ -1,0 +1,60 @@
+@startuml
+' https://plantuml.com/class-diagram
+
+class Pet {
+  + agendar() : boolean
+  + atender() : boolean
+  + finalizar() : boolean
+  + cancelar() : boolean
+  + ausentar() : boolean
+  + setEstado(estado : PetEstado) : void
+}
+
+abstract class PetEstado {
+  + agendar(pet : Pet) : boolean
+  + atender(pet : Pet) : boolean
+  + finalizar(pet : Pet) : boolean
+  + cancelar(pet : Pet) : boolean
+  + ausentar(pet : Pet) : boolean
+  + getEstado() : String
+}
+
+class PetEstadoAgendado {
+  + atender(pet : Pet) : boolean
+  + cancelar(pet : Pet) : boolean
+  + ausentar(pet : Pet) : boolean
+  + getEstado() : String
+}
+class PetEstadoEmAtendimento {
+  + finalizar(pet : Pet) : boolean
+  + cancelar(pet : Pet) : boolean
+  + ausentar(pet : Pet) : boolean
+  + getEstado() : String
+}
+class PetEstadoFinalizado {
+  + agendar(pet : Pet) : boolean
+  + getEstado() : String
+}
+class PetEstadoCancelado {
+  + agendar(pet : Pet) : boolean
+  + getEstado() : String
+}
+class PetEstadoAusente {
+  + agendar(pet : Pet) : boolean
+  + atender(pet : Pet) : boolean
+  + cancelar(pet : Pet) : boolean
+  + getEstado() : String
+}
+
+' Relações
+Pet --> "1" PetEstado : estado
+PetEstadoAgendado --|> PetEstado
+PetEstadoEmAtendimento --|> PetEstado
+PetEstadoFinalizado --|> PetEstado
+PetEstadoCancelado --|> PetEstado
+PetEstadoAusente --|> PetEstado
+
+' <<< seta pontilhada pedido >>>
+PetEstado ..> Pet : usa
+
+@enduml
